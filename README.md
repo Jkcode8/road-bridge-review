@@ -40,7 +40,7 @@ python3 scripts/review.py --report examples/示例说明.docx --drawings example
 
 ## 怎么拿到
 
-- **GitHub 私有仓库**：让 JK 把你加为协作者（仓库 `Jkcode8/road-bridge-review`），然后 `git clone` 下来。好处是更新自动同步。
+- **GitHub 公开仓库**（推荐）：`git clone https://github.com/Jkcode8/road-bridge-review.git`，更新时 `git pull` 即可。
 - **zip 包**：JK 发你 `road-bridge-review-skill-v5.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
   - Muse：`~/.claude/skills/`
   - Codex：`~/.codex/skills/`
