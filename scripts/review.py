@@ -108,8 +108,10 @@ def main():
 3. 工程量量级：把工程量表关键量填入 templates/quantities.example.json 格式，跑 scripts/quantity_check.py。
 4. 规范核查：上面清单逐项联网查现行版本（全国标准信息公共服务平台/部委公告），废止/写错标出，核不到明说「未核实」，不编条文。
 5. 写意见：按 templates/issue-template.md，重大 M-/一般 G-/建议 S- 编号，每条带页码/图号证据、一句问设计方的话。
-6. 组四件套（规格见 references/output-spec.md）：配图版校审意见 Word、图纸标注版 PDF（scripts/pdf_annotate.py）、
-   报告批注版 Word（scripts/word_comment.py，不改设计数字）、一页先看清单。配图用 scripts/crop_annotate.py 红框标注。
+6. 组四件套（规格见 references/output-spec.md）：条目写成 issues.json（templates/issues.example.json），
+   跑 scripts/assemble.py --issues issues.json --out <输出目录> 自动生成配图版 Word + 先看清单；
+   图纸标注版 PDF（scripts/pdf_annotate.py）、报告批注版 Word（scripts/word_comment.py，不改设计数字）。
+   配图用 scripts/crop_annotate.py 红框标注，路径填进条目 image。
 7. 交付前自检：红框位置放大看过、编号四件套一致、推测项已标注、报告留「复核人/日期」栏。
 
 红线：本 skill 是校审助手不是校审人，结论须工程师复核签字；规范现查现引；每条结论标页码/图号。
