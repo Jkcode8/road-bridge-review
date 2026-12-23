@@ -1,12 +1,12 @@
 {
   "items": [
-    {"bridge": "新涌桥", "name": "沥青铺装面积", "kind": "area", "stated": 556, "length": 55.6, "width": 8,
-     "note": "车行道宽8m，表计556=55.6x10，与分幅矛盾"},
-    {"bridge": "五十亩涌桥", "name": "台背填土石屑", "kind": "ratio", "stated": 4291.1, "base": 4291.1, "factor": 1.0},
-    {"bridge": "赤岭桥", "name": "台背填土石屑", "kind": "ratio", "stated": 4291.1, "base": 4291.1, "factor": 1.0},
-    {"bridge": "赤岭桥", "name": "支座数量", "kind": "count", "stated": 18, "units": 4, "per_unit": 4,
+    {"bridge": "甲桥", "name": "沥青铺装面积", "kind": "area", "stated": 480, "length": 42, "width": 8,
+     "note": "车行道宽8m，表计480与42x8=336不符"},
+    {"bridge": "甲桥", "name": "台背填土", "kind": "ratio", "stated": 1234.5, "base": 1234.5, "factor": 1.0},
+    {"bridge": "乙桥", "name": "台背填土", "kind": "ratio", "stated": 1234.5, "base": 1234.5, "factor": 1.0},
+    {"bridge": "甲桥", "name": "支座数量", "kind": "count", "stated": 18, "units": 4, "per_unit": 4,
      "note": "4片梁x4支承线=16，表计18，多2套未注备品"},
-    {"bridge": "新涌桥", "name": "挖方合计", "kind": "sum", "stated": 242.2, "parts": [54.7]},
-    {"bridge": "五十亩涌桥", "name": "C40铺装体积", "kind": "volume", "stated": 114.9, "area": 352, "thickness": 0.1}
+    {"bridge": "甲桥", "name": "挖方合计", "kind": "sum", "stated": 300, "parts": [120, 60]},
+    {"bridge": "乙桥", "name": "C40铺装体积", "kind": "volume", "stated": 90, "area": 300, "thickness": 0.08}
   ]
 }
