@@ -6,7 +6,7 @@
   python3 standards_check.py --text 说明.txt --out standards.json
 本脚本只抽取、不判定版本状态——判定必须联网查权威来源（见 references/checklist.md 第六节），
 禁止凭记忆断言废止/现行。可用 --known known.json 传入已核实结论合并输出：
-  {"JTG/T D32-2012": {"status":"已废止","current":"JTG/T 3332-2026","source":"交通运输部公告…"}}
+  {"JTG/T D32-2012": {"status":"已废止","current":"<代替标准编号，联网核实后填>","source":"<部委公告出处>"}}
 """
 import argparse, json, re
 from collections import Counter
