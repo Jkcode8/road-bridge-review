@@ -5,7 +5,7 @@
 用法:
   python3 word_comment.py --docx 说明.docx --comments comments.json --out 报告批注版.docx
 comments.json 格式见 templates/comments.example.json：
-  [{"anchor":"总长62m","code":"M-02","text":"与图纸55.6m矛盾……","nth":1}]
+  [{"anchor":"总长48m","code":"M-01","text":"与图纸42m矛盾……","nth":1}]
 anchor 为原文中可定位的短语；nth 为第几次出现。找不到锚点会报错列出，不静默跳过。
 依赖: lxml。原文件不改动。
 """
