@@ -3,7 +3,7 @@ name: road-bridge-review
 description: 路桥专业成果校审（初步设计/施工图）。用户发来设计说明 Word + 图纸 PDF，要求校审/审图/查矛盾/核规范版本/做标注版时使用。产出四件套：配图版校审意见 Word、图纸标注版 PDF、报告批注版 Word、一页先看清单。
 ---
 
-# 路桥校审（v3）
+# 路桥校审（v4）
 
 说明 ↔ 图纸 ↔ 工程量表三方对照，查矛盾、缺失、量级错误、规范引用问题，
 按重大/一般/建议分级，每条带页码/图号证据和配图。
@@ -30,14 +30,17 @@ description: 路桥专业成果校审（初步设计/施工图）。用户发来
 2. **逐项查**：按 `references/checklist.md`——三方关键参数（桥长/跨径/桥宽/台墩型/伸缩缝/
    铺装/高程/桩/支座/荷载/洪水位通航/抗震/材料）、完整性、防洪通航净空、参数表、套图残留。
 3. **工程量量级**：关键量按 `templates/quantities.example.json` 填，跑 `scripts/quantity_check.py`。
-4. **规范核查（联网）**：brief 清单逐项查现行版本（全国标准信息公共服务平台/部委公告优先），
-   分已废止/版本不全/名称写错/漏引/现行；征求意见稿不得作依据。
+4. **规范核查**：先查本地库 `references/standards-db.json`（standards_check 已判定现行/废止/版本不符），
+   「需联网核实/版本不符」再逐项联网查（全国标准信息公共服务平台/部委公告优先），
+   分已废止/版本不全/名称写错/漏引/现行；征求意见稿不得作依据。扫描页 OCR 文字只作线索，数字回渲染图复核。
 5. **写意见**：按 `templates/issue-template.md`，编号重大 `M-`/一般 `G-`/建议 `S-` 四件套共用；
    区分「明确矛盾/写错」「缺失无法判断」「推测（标注，须设计确认）」；总体评价先行。
 6. **组四件套**（规格 `references/output-spec.md`）：先把条目写成 issues.json（格式 `templates/issues.example.json`），
    跑 `scripts/assemble.py --issues issues.json --out 校审输出` 自动生成配图版 Word + 一页先看清单
    （配图先用 `scripts/crop_annotate.py` 红框截图，路径填进条目 image）；图纸标注版 PDF（`scripts/pdf_annotate.py`）、
-   报告批注版 Word（`scripts/word_comment.py`）。验证安装/流程用 `examples/` 虚构工程对照 `examples/expected.md`。
+   报告批注版 Word（`scripts/word_comment.py`；无歧义错别字/标点/规范年版补全可用 `scripts/word_revise.py`
+   修订模式改，格式 `templates/revisions.example.json`——设计数字、参数、结论绝不修订，只批注）。
+   验证安装/流程用 `examples/` 虚构工程对照 `examples/expected.md`。
 7. **自检再交付**：每条有页码/图号证据且数值逐字核对；红框放大看过框对位置；编号一致无重缺；
    规范结论有出处；推测已标注；含审查范围/局限/需澄清/复核人栏；原文件未改。
 
