@@ -1,71 +1,51 @@
-# 路桥专业成果校审 Skill（v1）
+# 路桥校审助手
 
-给智能体用的路桥设计文件校审工具包：说明 Word + 图纸 PDF 进，
-配图版校审意见 / 图纸标注版 / 报告批注版 / 一页先看清单四件套出。
-源于 2026-12-22 一次真实初步设计校审（重大14 / 一般18 / 建议8）的流程沉淀。
+把设计说明和图纸发给智能体，它帮你查矛盾、查缺项、核规范版本，
+交回一套能直接发给设计方的校审意见。
 
-## 其他智能体怎么调用
+## 3 步上手
 
-1. 读 `SKILL.md`——触发条件、工作流、质量门、边界都在里面，照做即可。
-2. 按 `references/checklist.md` 逐项查，按 `templates/issue-template.md` 写条目，
-   按 `references/output-spec.md` 组四件套。
-3. 机械活交给 `scripts/`，判断活（矛盾定性、分级、规范版本）由智能体+联网核查完成。
+**第 1 步：拿到这个 skill**（二选一，见下面「怎么拿到」），放进你的智能体。
 
-## 依赖
+**第 2 步：装依赖**（只需一次；Python 3.10 以上，没有先装 [python.org](https://www.python.org/downloads/)）
 
 ```bash
-pip install pymupdf python-docx pillow lxml
+cd road-bridge-review
+pip install -r requirements.txt
 ```
 
-## CLI 用法
+**第 3 步：把说明 + 图纸发给智能体，说这一句**（复制改文件名即可）：
 
-```bash
-# 1 提取文本 + 渲染页面
-python3 scripts/extract.py --pdf 图纸.pdf --docx 说明.docx --out work/
-# 关键页高清复渲
-python3 scripts/extract.py --pdf 图纸.pdf --out work/ --dpi 300 --pages 5,16,27
+> 用路桥校审 skill 审这两份文件：说明.docx 和图纸.pdf。先跑 `python3 scripts/review.py --report 说明.docx --drawings 图纸.pdf --out 校审输出`，再按生成的 brief.md 继续判断，交付四件套。
 
-# 2 三方对照线索（参数多值标出，结论回原页核对）
-python3 scripts/cross_check.py --text work/说明.txt work/图纸.txt --out work/cross.json
+不想打命令也行：直接把两个文件发给装了 skill 的智能体，说「帮我校审」，它自己会跑。
 
-# 3 工程量量级校验（输入格式见 templates/quantities.example.json）
-python3 scripts/quantity_check.py --input quantities.json --out work/qty.json
+## 你会拿到什么（四件套）
 
-# 4 规范引用抽取（判定须联网，脚本不判定）
-python3 scripts/standards_check.py --text work/说明.txt --out work/standards.json
+1. **配图版校审意见 Word**——问题分重大/一般/建议，每条旁边贴着问题截图（红框标出），可直接发设计方。
+2. **图纸标注版 PDF**——原图纸上直接红框批注，翻到哪页看哪页的问题。
+3. **报告批注版 Word**——在说明原文上加批注，不改设计方的数字。
+4. **一页先看清单**——重大问题按处理顺序排好，每条附一句可直接问设计方的话，开会前看这一页就够。
 
-# 5 配图裁剪红框
-python3 scripts/crop_annotate.py --image work/pages/图纸-p016.png \
-  --box 0.175,0.128,0.435,0.152 --label M-02 --out work/figs/M-02.png
+## 怎么拿到
 
-# 6 图纸标注版 PDF（输入见 templates/annotations.example.json）
-python3 scripts/pdf_annotate.py --pdf 图纸.pdf --annotations annotations.json --out 图纸标注版.pdf
+- **GitHub 私有仓库**：让 JK 把你加为协作者（仓库 `Jkcode8/road-bridge-review`），然后 `git clone` 下来。好处是更新自动同步。
+- **zip 包**：JK 发你 `road-bridge-review-skill-v2.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
+  - Muse：`~/.claude/skills/`
+  - Codex：`~/.codex/skills/`
+  - Muse：`~/workspace/custom-skills/`（或直接把 zip 发给 Muse 让它装）
 
-# 7 报告批注版 Word（输入见 templates/comments.example.json；不改设计数字）
-python3 scripts/word_comment.py --docx 说明.docx --comments comments.json --out 报告批注版.docx
-```
+## 常见问题
 
-每个脚本 `--help` 有完整参数说明。坐标一律归一化 (x0,y0,x1,y1)。
+**说明是 .doc 不是 .docx？** 先在 Word 里另存为 .docx。
+**没有计算书/地质/水文？** 照常审，缺的资料会在意见里列为「需补」，不会瞎猜。
+**跑命令报缺依赖？** 回到第 2 步装依赖；报错信息里也会给出可复制的安装命令。
+**结论能直接用吗？** 这是校审助手不是校审人——意见要经工程师复核签字才有效，报告里留了复核人栏。
+**规范版本准吗？** 逐项联网核现行版本并注出处；核不到的会明说「未核实」，不会编。
+**原始文件会被改吗？** 不会，标注和批注都是副本。
 
-## 将来接 MCP 的接口设想
+## 给智能体看的
 
-把脚本层包成 MCP server，工具与脚本一一对应，智能体传路径/JSON 拿结果：
-
-| MCP tool | 输入 | 输出 |
-|---|---|---|
-| `review_extract` | pdf/docx 路径, dpi, pages | 文本路径、渲染图路径、manifest |
-| `review_cross_check` | 文本路径[] | 参数多值清单 JSON |
-| `review_quantity_check` | quantities JSON | PASS/FLAG 逐项结果 |
-| `review_standards_list` | 文本路径[] | 规范引用清单（待联网判定） |
-| `review_crop_annotate` | 图片, 归一化框, 编号 | 配图 PNG |
-| `review_pdf_annotate` | 图纸 PDF, annotations JSON | 标注版 PDF |
-| `review_word_comment` | 说明 docx, comments JSON | 批注版 docx |
-
-判断层（分级、定性、规范版本判定、意见撰写）不进 MCP，留在调用方智能体，
-以保证每条结论都有证据链和复核人。MCP 只做确定性机械操作。
-
-## 边界
-
-- 本 skill 是校审助手不是校审人，报告须留复核人栏，经工程师复核签字才有效。
-- 规范原文不收录，条文现查现引；核不到明说，不编条文号。
-- 原始文件永不改动，标注/批注均为副本；Word 修订只改无歧义文字错误，不改设计数字。
+工作流、清单、模板在 `SKILL.md`、`references/`、`templates/`。
+一键入口 `scripts/review.py` 把提取、三方对照、规范抽取收敛成一条命令并生成 `brief.md`；
+其余脚本（工程量校验、配图标注、PDF 标注、Word 批注）按简报在后半程调用，每个都有 `--help`。
