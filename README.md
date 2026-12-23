@@ -1,4 +1,4 @@
-# 路桥校审助手（v4）
+# 路桥校审助手（v5）
 
 把设计说明和图纸发给智能体，它帮你查矛盾、查缺项、核规范版本，
 交回一套能直接发给设计方的校审意见。
@@ -41,7 +41,7 @@ python3 scripts/review.py --report examples/示例说明.docx --drawings example
 ## 怎么拿到
 
 - **GitHub 私有仓库**：让 JK 把你加为协作者（仓库 `Jkcode8/road-bridge-review`），然后 `git clone` 下来。好处是更新自动同步。
-- **zip 包**：JK 发你 `road-bridge-review-skill-v4.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
+- **zip 包**：JK 发你 `road-bridge-review-skill-v5.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
   - Muse：`~/.claude/skills/`
   - Codex：`~/.codex/skills/`
   - Muse：`~/workspace/custom-skills/`（或直接把 zip 发给 Muse 让它装）
@@ -53,6 +53,10 @@ python3 scripts/review.py --report examples/示例说明.docx --drawings example
 **跑命令报缺依赖？** 回到第 2 步装依赖；报错信息里也会给出可复制的安装命令。
 **结论能直接用吗？** 这是校审助手不是校审人——意见要经工程师复核签字才有效，报告里留了复核人栏。
 **规范版本准吗？** 先查内置规范库（常用路桥规范现行版本，注核查日期和来源），库里没有的再联网核；核不到的会明说「未核实」，不会编。
+**有 DWG 图纸？** 能读：转 DXF 后用 `scripts/dwg_extract.py` 抽图层和文字标注（需 `pip install ezdxf`，DWG 转换指引脚本会告诉你）。
+**施工图能审吗？** 能，内置施工图清单（钢筋图/构造/大样/材料表勾稽）。概算不在范围内，只核数量不核价。
+**有计算书？** 关键结果做经验量级复核（支座反力/桩长/配筋率等），异常标出来人工确认，不代替结构计算。
+**想让智能体直接调工具？** 包里有 MCP server（`mcp/`），Claude Code/Codex 接入配置见 `mcp/README.md`。
 **图纸是扫描件？** 能审：无文字层的页会自动尝试 OCR（需另装 tesseract，`python3 scripts/ocr.py --check` 有安装指引），没装也不卡流程，简报会标明哪些页要目视。
 **原始文件会被改吗？** 不会，标注和批注都是副本。
 
