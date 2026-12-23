@@ -1,0 +1,4 @@
+[
+  {"find": "桥粱", "replace": "桥梁", "reason": "错别字", "all": true},
+  {"find": "CJJ 11-2011《", "replace": "CJJ 11-2011（2019年版）《", "reason": "补年版（无歧义）"}
+]
