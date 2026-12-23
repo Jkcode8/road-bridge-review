@@ -1,4 +1,4 @@
-# 路桥校审助手
+# 路桥校审助手（v3）
 
 把设计说明和图纸发给智能体，它帮你查矛盾、查缺项、核规范版本，
 交回一套能直接发给设计方的校审意见。
@@ -20,6 +20,17 @@ pip install -r requirements.txt
 
 不想打命令也行：直接把两个文件发给装了 skill 的智能体，说「帮我校审」，它自己会跑。
 
+## 先跑示例验证（装完花 1 分钟，确认装对了）
+
+包里带一套虚构示例工程（故意埋了 8 类矛盾）。在 skill 根目录跑：
+
+```bash
+python3 scripts/review.py --report examples/示例说明.docx --drawings examples/示例图纸.pdf --out 示例输出
+```
+
+打开 `示例输出/brief.md`，对照 `examples/expected.md` 标准答案：
+桥长 48 vs 42、伸缩缝 D60/D40/80型、阶段不一致、废止规范、图号缺 QL-03 等线索都出现 = 装对了。
+
 ## 你会拿到什么（四件套）
 
 1. **配图版校审意见 Word**——问题分重大/一般/建议，每条旁边贴着问题截图（红框标出），可直接发设计方。
@@ -30,7 +41,7 @@ pip install -r requirements.txt
 ## 怎么拿到
 
 - **GitHub 私有仓库**：让 JK 把你加为协作者（仓库 `Jkcode8/road-bridge-review`），然后 `git clone` 下来。好处是更新自动同步。
-- **zip 包**：JK 发你 `road-bridge-review-skill-v2.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
+- **zip 包**：JK 发你 `road-bridge-review-skill-v3.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
   - Muse：`~/.claude/skills/`
   - Codex：`~/.codex/skills/`
   - Muse：`~/workspace/custom-skills/`（或直接把 zip 发给 Muse 让它装）
@@ -49,3 +60,4 @@ pip install -r requirements.txt
 工作流、清单、模板在 `SKILL.md`、`references/`、`templates/`。
 一键入口 `scripts/review.py` 把提取、三方对照、规范抽取收敛成一条命令并生成 `brief.md`；
 其余脚本（工程量校验、配图标注、PDF 标注、Word 批注）按简报在后半程调用，每个都有 `--help`。
+配图版 Word 与先看清单由 `scripts/assemble.py --issues issues.json --out 校审输出` 自动组装（条目格式见 `templates/issues.example.json`）。
