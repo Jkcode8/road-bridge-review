@@ -106,14 +106,30 @@ def main():
     for s in stds:
         brief += f"- {s['code']} {s.get('name_in_file','')}（出现 {s['mentions']} 次）→ {s.get('status','需联网核实')} {s.get('current','')}\n"
     brief += """
+## 关键参数对照表（说明 ↔ 图纸 ↔ 工程量表，必做）
+1. 按 templates/params.example.json 格式填 params.json：每工点/桥一项（name），
+   parameters 逐项填 label、report（说明值）、drawing（图纸值）、quantity（工程量值）、
+   unit、source（证据位置：说明页码/图号/工程量表页码）。数值回原页逐字核对后填，
+   某方未列填 null（不要猜、不要抄另一方凑齐）；关键参数至少覆盖桥长/跨径/桥宽/
+   上部结构/台墩型/桩长桩径/支座/伸缩缝/铺装/荷载/抗震/洪水位通航等。
+2. 跑 `python3 scripts/param_table.py --input params.json --out <输出目录>`，
+   得 param-table.md（矛盾单元格 ⚠️ 红色标出）+ param-table.json（结构化含 conflict 标记）。
+3. 把 param-table.md 的对照表与矛盾清单并入本 brief 的核查结论：每项矛盾回原页复核后
+   定性分级、写成 issues.json 条目（编号与对照表矛盾项对应）；缺失项确认是未列还是漏列。
+4. 组配图版 Word 时给 assemble.py 加 `--params <输出目录>/param-table.json`
+   （或原始 params.json，脚本自动判定），总体评价后会自动插入「关键参数三方对照表」，
+   矛盾单元格红底+粗体；不加 --params 则与旧版一致。
+
 ## 请智能体继续做（读 skill 根目录 SKILL.md，按 references/checklist.md 逐项查）
 1. 盘点：工程名/阶段/设计单位/日期，说明与图纸不一致本身就是重大问题。
-2. 三方对照：上面多值线索逐条回原页（渲染图）核对定性；再查完整性、防洪/通航/抗震/参数表、套图残留。
+2. 三方对照：上面多值线索逐条回原页（渲染图）核对定性，并按上一节填 params.json 跑 param_table.py
+   生成关键参数对照表；再查完整性、防洪/通航/抗震/参数表、套图残留。
 3. 工程量量级：把工程量表关键量填入 templates/quantities.example.json 格式，跑 scripts/quantity_check.py。
 4. 规范核查：本地库已判定项抽查来源；「需联网核实/版本不符」逐项联网查（全国标准信息公共服务平台/部委公告），废止/写错标出，核不到明说「未核实」，不编条文。
 5. 写意见：按 templates/issue-template.md，重大 M-/一般 G-/建议 S- 编号，每条带页码/图号证据、一句问设计方的话。
 6. 组四件套（规格见 references/output-spec.md）：条目写成 issues.json（templates/issues.example.json），
-   跑 scripts/assemble.py --issues issues.json --out <输出目录> 自动生成配图版 Word + 先看清单；
+   跑 scripts/assemble.py --issues issues.json --params <输出目录>/param-table.json --out <输出目录>
+   自动生成配图版 Word（含关键参数三方对照表，矛盾红底）+ 先看清单；
    图纸标注版 PDF（scripts/pdf_annotate.py）、报告批注版 Word（scripts/word_comment.py，不改设计数字；
    无歧义错别字可用 scripts/word_revise.py 修订模式改，设计数字绝不修订）。
    配图用 scripts/crop_annotate.py 红框标注，路径填进条目 image。
