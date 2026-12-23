@@ -3,7 +3,7 @@ name: road-bridge-review
 description: 路桥专业成果校审（初步设计/施工图）。用户发来设计说明 Word + 图纸 PDF，要求校审/审图/查矛盾/核规范版本/做标注版时使用。产出四件套：配图版校审意见 Word、图纸标注版 PDF、报告批注版 Word、一页先看清单。
 ---
 
-# 路桥校审（v4）
+# 路桥校审（v5）
 
 说明 ↔ 图纸 ↔ 工程量表三方对照，查矛盾、缺失、量级错误、规范引用问题，
 按重大/一般/建议分级，每条带页码/图号证据和配图。
@@ -11,7 +11,7 @@ description: 路桥专业成果校审（初步设计/施工图）。用户发来
 ## 触发
 
 发来路桥说明（.docx）+ 图纸 PDF 说校审/审图/查问题/核规范，即用本 skill。
-不适用：结构计算、地质、水文、概预算——无资料时只列「未核到、需补」，不假装审过。
+不适用：结构计算（只做量级复核，见步骤3）、地质、水文；**概算勾稽明确不在范围内**（只核工程数量勾稽、不核价）。无资料时只列「未核到、需补」，不假装审过。
 
 ## 输入
 
@@ -27,16 +27,20 @@ description: 路桥专业成果校审（初步设计/施工图）。用户发来
    ```
    读 `校审输出/brief.md` 继续。脚本输出只是线索，结论必须回原页（渲染图）核对；
    CAD 图面文字多为图形，图纸侧参数靠渲染图目视，小字放大 300dpi 看，读不清声明「小字辨读」。
-2. **逐项查**：按 `references/checklist.md`——三方关键参数（桥长/跨径/桥宽/台墩型/伸缩缝/
-   铺装/高程/桩/支座/荷载/洪水位通航/抗震/材料）、完整性、防洪通航净空、参数表、套图残留。
-3. **工程量量级**：关键量按 `templates/quantities.example.json` 填，跑 `scripts/quantity_check.py`。
+2. **逐项查**：初步设计按 `references/checklist.md`，施工图按 `references/checklist-construction.md`
+   （钢筋图/构造/大样/材料表勾稽；分级与三方对照仍用 checklist.md）。关键参数填
+   `templates/params.example.json` 格式跑 `scripts/param_table.py` 成三方对照表（矛盾标红），并入 brief 与配图版。
+   有 DWG/DXF 时跑 `scripts/dwg_extract.py`（可选依赖 ezdxf；DWG 先转 DXF，脚本给指引）抽图层文字作线索。
+3. **工程量与计算量级**：关键量按 `templates/quantities.example.json` 填跑 `scripts/quantity_check.py`；
+   有计算书时关键结果按 `templates/calc.example.json` 填跑 `scripts/calc_check.py`——只做经验量级复核、
+   非规范限值、不代替结构计算，FLAG 须人工确认。
 4. **规范核查**：先查本地库 `references/standards-db.json`（standards_check 已判定现行/废止/版本不符），
    「需联网核实/版本不符」再逐项联网查（全国标准信息公共服务平台/部委公告优先），
    分已废止/版本不全/名称写错/漏引/现行；征求意见稿不得作依据。扫描页 OCR 文字只作线索，数字回渲染图复核。
 5. **写意见**：按 `templates/issue-template.md`，编号重大 `M-`/一般 `G-`/建议 `S-` 四件套共用；
    区分「明确矛盾/写错」「缺失无法判断」「推测（标注，须设计确认）」；总体评价先行。
 6. **组四件套**（规格 `references/output-spec.md`）：先把条目写成 issues.json（格式 `templates/issues.example.json`），
-   跑 `scripts/assemble.py --issues issues.json --out 校审输出` 自动生成配图版 Word + 一页先看清单
+   跑 `scripts/assemble.py --issues issues.json --params param-table.json --out 校审输出` 自动生成配图版 Word（含关键参数三方对照表，矛盾红底）+ 一页先看清单
    （配图先用 `scripts/crop_annotate.py` 红框截图，路径填进条目 image）；图纸标注版 PDF（`scripts/pdf_annotate.py`）、
    报告批注版 Word（`scripts/word_comment.py`；无歧义错别字/标点/规范年版补全可用 `scripts/word_revise.py`
    修订模式改，格式 `templates/revisions.example.json`——设计数字、参数、结论绝不修订，只批注）。
@@ -58,5 +62,5 @@ description: 路桥专业成果校审（初步设计/施工图）。用户发来
 - **标页码图号**：无证据不下结论；不改设计数字；原文件只读，标注批注做副本。
 - 分级拿不准降一级并说明；量级问题给估算依据，不只说「不合理」。
 
-细节：`references/checklist.md`（分级+逐项清单）、`references/output-spec.md`（四件套规格）、
+细节：`references/checklist.md`（初步设计清单）、`references/checklist-construction.md`（施工图清单）、`references/output-spec.md`（四件套规格）、`mcp/`（MCP server，12 工具，判断层不进 MCP，接入见 mcp/README.md）、
 `templates/`（条目模板与脚本输入样例）。各脚本 `--help` 有参数说明，坐标一律归一化 (x0,y0,x1,y1)。
