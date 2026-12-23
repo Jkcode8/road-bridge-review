@@ -5,6 +5,12 @@
 用法:
   python3 scripts/assemble.py --issues issues.json --out 校审输出
   python3 scripts/assemble.py --issues issues.json --project "某工程" --out 校审输出
+  python3 scripts/assemble.py --issues issues.json --params param-table.json --out 校审输出
+
+--params 可选：关键参数三方对照表（param_table.py 输出的 param-table.json，
+或原始 params.json，脚本会自动判定矛盾，格式见 templates/params.example.json）。
+给了 --params 时在总体评价后插入「关键参数三方对照表」（每工点一表，
+说明/图纸/工程量并排，矛盾单元格红色底纹+粗体）；不给时行为与 v4 完全一致。
 
 issues.json 格式见 templates/issues.example.json：
   {"project": "工程名", "date": "2026-01-01", "overview": "总体评价",
@@ -42,7 +48,73 @@ def load(path):
     return data
 
 
-def build_docx(data, project, date, base, out_path):
+def load_params(path):
+    """--params 文件 -> 结构化对照结果；param-table.json 直接用，params.json 自动判定。"""
+    here = os.path.dirname(os.path.abspath(__file__))
+    if here not in sys.path:
+        sys.path.insert(0, here)
+    try:
+        import param_table
+    except ImportError:
+        sys.exit("找不到同目录 param_table.py，无法处理 --params（请与 assemble.py 放在同一 scripts/ 目录）")
+    return param_table.load_params(path)
+
+
+def _set_cell(cell, text, bold=False, red=False, shade=None, size=9):
+    from docx.shared import Pt, RGBColor
+    from docx.oxml.ns import qn
+    from docx.oxml import OxmlElement
+    cell.text = ""
+    cell.paragraphs[0].clear()
+    run = cell.paragraphs[0].add_run(str(text))
+    run.bold = bold
+    run.font.size = Pt(size)
+    if red:
+        run.font.color.rgb = RGBColor(0xC0, 0x00, 0x00)
+    if shade:
+        tc_pr = cell._tc.get_or_add_tcPr()
+        shd = OxmlElement("w:shd")
+        shd.set(qn("w:val"), "clear"); shd.set(qn("w:color"), "auto")
+        shd.set(qn("w:fill"), shade)
+        tc_pr.append(shd)
+
+
+def add_param_tables(doc, params):
+    """总体评价后插入关键参数三方对照表：每工点一表，矛盾单元格红底+粗体。"""
+    summary = params.get("summary") or {}
+    doc.add_heading("关键参数三方对照表", 1)
+    doc.add_paragraph(
+        f"说明 ↔ 图纸 ↔ 工程量表逐项对照，共 {summary.get('parameters', '?')} 项参数、"
+        f"矛盾 {summary.get('conflicts', '?')} 项（矛盾单元格红色底纹标出，为与多数方不一致的一方；"
+        "无多数时各方都标）。缺失不算矛盾，须确认是未列还是漏列；矛盾定性见后文条目。")
+    for site in params.get("sites") or []:
+        doc.add_heading(str(site.get("name") or ""), 2)
+        rows = site.get("parameters") or []
+        has_source = any(p.get("source") for p in rows)
+        headers = ["参数", "说明", "图纸", "工程量", "单位", "判定"] + (["证据位置"] if has_source else [])
+        tab = doc.add_table(rows=1, cols=len(headers)); tab.style = "Table Grid"
+        for j, h in enumerate(headers):
+            _set_cell(tab.rows[0].cells[j], h, bold=True, shade="D9D9D9")
+        for p in rows:
+            cells = tab.add_row().cells
+            disp = p.get("display") or {}
+            conflict_cells = p.get("conflict_cells") or []
+            _set_cell(cells[0], p.get("label", ""))
+            for j, field in enumerate(("report", "drawing", "quantity"), 1):
+                bad = field in conflict_cells
+                _set_cell(cells[j], ("⚠️ " if bad else "") + str(disp.get(field, "—")),
+                          bold=bad, red=bad, shade="FFC7CE" if bad else None)
+            _set_cell(cells[4], p.get("unit", ""))
+            verdict = "⚠️ 矛盾" if p.get("conflict") else (
+                "缺失/无法对照" if p.get("status") == "insufficient" else
+                ("一致（有缺失）" if p.get("missing_cells") else "一致"))
+            _set_cell(cells[5], verdict, bold=bool(p.get("conflict")),
+                      red=bool(p.get("conflict")), shade="FFC7CE" if p.get("conflict") else None)
+            if has_source:
+                _set_cell(cells[6], p.get("source", ""), size=8)
+
+
+def build_docx(data, project, date, base, out_path, params=None):
     from docx import Document
     from docx.shared import Pt, Cm, RGBColor
     from docx.enum.text import WD_ALIGN_PARAGRAPH
@@ -62,6 +134,9 @@ def build_docx(data, project, date, base, out_path):
 
     doc.add_heading("总体评价", 1)
     doc.add_paragraph(data.get("overview") or "（未填写总体评价）")
+
+    if params:
+        add_param_tables(doc, params)
 
     doc.add_heading("问题汇总表", 1)
     tab = doc.add_table(rows=1, cols=4); tab.style = "Table Grid"
@@ -146,6 +221,9 @@ def main():
     ap = argparse.ArgumentParser(description="issues.json 自动组装配图版校审意见 Word + 一页先看清单 HTML",
         epilog="例: python3 scripts/assemble.py --issues issues.json --out 校审输出")
     ap.add_argument("--issues", required=True, help="问题条目 JSON（格式见 templates/issues.example.json）")
+    ap.add_argument("--params", default=None,
+                    help="可选：关键参数三方对照表，param_table.py 输出的 param-table.json 或原始 params.json"
+                         "（自动判定矛盾）；给了就在总体评价后插入对照表，矛盾单元格红底+粗体，不给与 v4 一致")
     ap.add_argument("--project", default=None, help="项目名（缺省取 issues.json 的 project）")
     ap.add_argument("--date", default=None, help="审查日期（缺省取 issues.json 的 date）")
     ap.add_argument("--out", required=True, help="输出目录（不存在会自动建）")
@@ -153,14 +231,18 @@ def main():
     if not os.path.isfile(a.issues):
         sys.exit(f"找不到 issues 文件: {a.issues}")
     data = load(a.issues)
+    params = load_params(a.params) if a.params else None
     project = a.project or data.get("project") or "路桥工程"
     date = a.date or data.get("date") or ""
     os.makedirs(a.out, exist_ok=True)
     docx_path = os.path.join(a.out, "配图版校审意见.docx")
     html_path = os.path.join(a.out, "先看清单.html")
-    build_docx(data, project, date, os.path.dirname(os.path.abspath(a.issues)), docx_path)
+    build_docx(data, project, date, os.path.dirname(os.path.abspath(a.issues)), docx_path, params=params)
     build_html(data, project, date, html_path)
     print(f"完成: {docx_path}\n完成: {html_path}\n共 {len(data['issues'])} 条")
+    if params:
+        s = params.get("summary") or {}
+        print(f"已插入关键参数三方对照表：{s.get('parameters', '?')} 项参数，矛盾 {s.get('conflicts', '?')} 项（红底标出）")
 
 
 if __name__ == "__main__":
