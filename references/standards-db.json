@@ -1,0 +1,546 @@
+{
+  "note": "只存编号/名称/版本状态，判定以联网核实为准",
+  "standards": [
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG B01-2014",
+      "current_year": 2014,
+      "name": "公路工程技术标准",
+      "replaced_by": "",
+      "source": "https://www.fadada.com/article/detail-10430",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D20-2017",
+      "current_year": 2017,
+      "name": "公路路线设计规范",
+      "replaced_by": "",
+      "source": "https://xxgk.mot.gov.cn/jigou/glj/202107/P020210706517905491391.pdf",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D30-2015",
+      "current_year": 2015,
+      "name": "公路路基设计规范",
+      "replaced_by": "",
+      "source": "https://gjmj.com.cn/news/law/305.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3340-2026",
+      "current_year": 2026,
+      "name": "公路水泥混凝土路面设计规范",
+      "replaced_by": "",
+      "source": "http://www.bzfxw.com/soft/sort025/daolu/1124552.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D40-2011",
+      "current_year": null,
+      "name": "公路水泥混凝土路面设计规范",
+      "replaced_by": "JTG 3340-2026",
+      "source": "http://www.bzfxw.com/soft/sort025/daolu/1124552.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D50-2017",
+      "current_year": 2017,
+      "name": "公路沥青路面设计规范",
+      "replaced_by": "",
+      "source": "https://www.bzxz.net/bzxz/200972.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D60-2015",
+      "current_year": 2015,
+      "name": "公路桥涵设计通用规范",
+      "replaced_by": "",
+      "source": "https://www.bzxz.net/bzxz/201392.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3362-2018",
+      "current_year": 2018,
+      "name": "公路钢筋混凝土及预应力混凝土桥涵设计规范",
+      "replaced_by": "",
+      "source": "https://xxgk.mot.gov.cn/jigou/glj/202501/P020250113407723394396.pdf",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D62-2004",
+      "current_year": null,
+      "name": "公路钢筋混凝土及预应力混凝土桥涵设计规范",
+      "replaced_by": "JTG 3362-2018",
+      "source": "https://xxgk.mot.gov.cn/jigou/glj/202501/P020250113407723394396.pdf",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 3365-01-2020",
+      "current_year": 2020,
+      "name": "公路斜拉桥设计规范",
+      "replaced_by": "",
+      "source": "https://xxgk.mot.gov.cn/jigou/glj/202006/P020200623699541518046.pdf",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3361-2025",
+      "current_year": 2025,
+      "name": "公路圬工桥涵设计规范",
+      "replaced_by": "",
+      "source": "http://jtyst.zj.gov.cn/art/2025/10/10/art_1229346137_59043185.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3363-2019",
+      "current_year": 2019,
+      "name": "公路桥涵地基与基础设计规范",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/1/19/art_60212_8947773.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D63-2007",
+      "current_year": null,
+      "name": "公路桥涵地基与基础设计规范",
+      "replaced_by": "JTG 3363-2019",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/1/19/art_60212_8947773.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 3332-2026",
+      "current_year": 2026,
+      "name": "公路土工合成材料应用技术规范",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2026/6/22/art_60268_11792738.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D32-2012",
+      "current_year": null,
+      "name": "公路土工合成材料应用技术规范",
+      "replaced_by": "JTG/T 3332-2026",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2026/6/22/art_60268_11792738.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D33-2012",
+      "current_year": 2012,
+      "name": "公路排水设计规范",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/jipaishui/63c67520.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 3365-02-2020",
+      "current_year": 2020,
+      "name": "公路涵洞设计规范",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/11/23/art_60268_9578871.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D65-04-2007",
+      "current_year": null,
+      "name": "公路涵洞设计细则",
+      "replaced_by": "JTG/T 3365-02-2020",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/11/23/art_60268_9578871.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D65-06-2015",
+      "current_year": 2015,
+      "name": "公路钢管混凝土拱桥设计规范",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D65-05-2015",
+      "current_year": 2015,
+      "name": "公路悬索桥设计规范",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 2231-01-2020",
+      "current_year": 2020,
+      "name": "公路桥梁抗震设计规范",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/7/10/art_60268_9299114.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG B02-2013",
+      "current_year": 2013,
+      "name": "公路工程抗震规范",
+      "replaced_by": "",
+      "source": "https://www.bzxz.net/bzxz/201383.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3370.1-2018",
+      "current_year": 2018,
+      "name": "公路隧道设计规范 第一册 土建工程",
+      "replaced_by": "",
+      "source": "https://www.chinesestandard.net/PDF/English.aspx/JTG3370.1-2018",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D70-2004",
+      "current_year": null,
+      "name": "公路隧道设计规范",
+      "replaced_by": "JTG 3370.1-2018",
+      "source": "https://www.chinesestandard.net/PDF/English.aspx/JTG3370.1-2018",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D70-2010",
+      "current_year": 2010,
+      "name": "公路隧道设计细则",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D80-2006",
+      "current_year": 2006,
+      "name": "高速公路交通工程及沿线设施设计通用规范",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG D81-2017",
+      "current_year": 2017,
+      "name": "公路交通安全设施设计规范",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG F80/1-2017",
+      "current_year": 2017,
+      "name": "公路工程质量检验评定标准 第一册 土建工程",
+      "replaced_by": "",
+      "source": "https://www.bzxz.net/bzxz/168786.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T F20-2015",
+      "current_year": 2015,
+      "name": "公路路面基层施工技术细则",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG F40-2004",
+      "current_year": 2004,
+      "name": "公路沥青路面施工技术规范",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 3650-2020",
+      "current_year": 2020,
+      "name": "公路桥涵施工技术规范",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/7/20/art_60268_9313114.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T F50-2011",
+      "current_year": null,
+      "name": "公路桥涵施工技术规范",
+      "replaced_by": "JTG/T 3650-2020",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/7/20/art_60268_9313114.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3420-2020",
+      "current_year": 2020,
+      "name": "公路工程水泥及水泥混凝土试验规程",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26976.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG E30-2005",
+      "current_year": null,
+      "name": "公路工程水泥及水泥混凝土试验规程",
+      "replaced_by": "JTG 3420-2020",
+      "source": "https://www.cidrg.com/doc/codelist/26976.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3430-2020",
+      "current_year": 2020,
+      "name": "公路土工试验规程",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26976.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 3450-2019",
+      "current_year": 2019,
+      "name": "公路路基路面现场测试规程",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2020/1/19/art_60268_8947882.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 3310-2019",
+      "current_year": 2019,
+      "name": "公路工程混凝土结构耐久性设计规范",
+      "replaced_by": "",
+      "source": "https://xxgk.mot.gov.cn/2020/jigou/glj/202006/P020200623699149151377.pdf",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 5431-2025",
+      "current_year": 2025,
+      "name": "公路桥梁加固设计规范",
+      "replaced_by": "",
+      "source": "http://jtyst.zj.gov.cn/col/col1229346137/art/2026/art_244124c52c2b4c3c86d7491326920510.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T J22-2008",
+      "current_year": null,
+      "name": "公路桥梁加固设计规范",
+      "replaced_by": "JTG/T 5431-2025",
+      "source": "http://jtyst.zj.gov.cn/col/col1229346137/art/2026/art_244124c52c2b4c3c86d7491326920510.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 5230-2026",
+      "current_year": 2026,
+      "name": "公路桥梁技术状况评定标准",
+      "replaced_by": "",
+      "source": "https://jtyst.zj.gov.cn/col/col1229346137/art/2026/art_aad9cc48382a46a2b0b0507a37c55dad.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T H21-2011",
+      "current_year": null,
+      "name": "公路桥梁技术状况评定标准",
+      "replaced_by": "JTG/T 5230-2026",
+      "source": "https://jtyst.zj.gov.cn/col/col1229346137/art/2026/art_aad9cc48382a46a2b0b0507a37c55dad.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 5120-2021",
+      "current_year": 2021,
+      "name": "公路桥涵养护规范",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2021/9/13/art_60268_10011532.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG 5210-2018",
+      "current_year": 2018,
+      "name": "公路技术状况评定标准",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T 3610-2019",
+      "current_year": 2019,
+      "name": "公路路基施工技术规范",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTJ 002-87",
+      "current_year": 1987,
+      "name": "公路工程名词术语",
+      "replaced_by": "",
+      "source": "https://zjw.beijing.gov.cn/bjjs/bzgl17/bjszfhcxjsbztx/lct64/743800936/2025101909295311149.docx",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D21-2014",
+      "current_year": 2014,
+      "name": "公路立体交叉设计细则",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "JTG/T D31-03-2011",
+      "current_year": 2011,
+      "name": "采空区公路设计与施工技术细则",
+      "replaced_by": "",
+      "source": "https://bbs.co188.com/thread-10480009-1-1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "CJJ 11-2011",
+      "current_year": 2011,
+      "name": "城市桥梁设计规范（2019年版）",
+      "replaced_by": "",
+      "source": "https://www.bzfxw.com/doc/CJJ11-2011/",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "CJJ 37-2012",
+      "current_year": 2012,
+      "name": "城市道路工程设计规范（2016年版）",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26008.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "CJJ 129-2009",
+      "current_year": 2009,
+      "name": "城市快速路设计规程",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26008.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "CJJ 152-2010",
+      "current_year": 2010,
+      "name": "城市道路交叉口设计规程",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26008.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "CJJ 166-2011",
+      "current_year": 2011,
+      "name": "城市桥梁抗震设计规范",
+      "replaced_by": "",
+      "source": "https://www.baijianwang.com.cn/YB/171313.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "CJJ/T 190-2012",
+      "current_year": 2012,
+      "name": "透水沥青路面技术规程",
+      "replaced_by": "",
+      "source": "https://www.baijianwang.com.cn/YB/171104.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB/T 50010-2010",
+      "current_year": 2010,
+      "name": "混凝土结构设计标准（2024年版）",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/jiegou/2a78afff0b.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB/T 50011-2010",
+      "current_year": 2010,
+      "name": "建筑抗震设计标准（2024年版）",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/jiegou/2d595270e2.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB 50204-2015",
+      "current_year": 2015,
+      "name": "混凝土结构工程施工质量验收规范",
+      "replaced_by": "",
+      "source": "https://gf.xhja.cn/book/b071.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB 55001-2021",
+      "current_year": 2021,
+      "name": "工程结构通用规范",
+      "replaced_by": "",
+      "source": "https://sjw.qingdao.gov.cn/cxjsj1/cxjsj35/202511/P020251121518433960822.pdf",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB 55003-2021",
+      "current_year": 2021,
+      "name": "建筑与市政地基基础通用规范",
+      "replaced_by": "",
+      "source": "https://sjw.qingdao.gov.cn/cxjsj1/cxjsj35/202511/P020251121518433960822.pdf",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB 55008-2021",
+      "current_year": 2021,
+      "name": "混凝土结构通用规范",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26854.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-23",
+      "code": "GB/T 50081-2019",
+      "current_year": 2019,
+      "name": "混凝土物理力学性能试验方法标准",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/jiegou/20d91956.html",
+      "status": "现行"
+    }
+  ],
+  "version": "2026-12-23"
+}
