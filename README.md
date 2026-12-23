@@ -1,4 +1,4 @@
-# 路桥校审助手（v3）
+# 路桥校审助手（v4）
 
 把设计说明和图纸发给智能体，它帮你查矛盾、查缺项、核规范版本，
 交回一套能直接发给设计方的校审意见。
@@ -41,7 +41,7 @@ python3 scripts/review.py --report examples/示例说明.docx --drawings example
 ## 怎么拿到
 
 - **GitHub 私有仓库**：让 JK 把你加为协作者（仓库 `Jkcode8/road-bridge-review`），然后 `git clone` 下来。好处是更新自动同步。
-- **zip 包**：JK 发你 `road-bridge-review-skill-v3.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
+- **zip 包**：JK 发你 `road-bridge-review-skill-v4.zip`，解压后把整个 `road-bridge-review` 文件夹放进智能体的 skills 目录：
   - Muse：`~/.claude/skills/`
   - Codex：`~/.codex/skills/`
   - Muse：`~/workspace/custom-skills/`（或直接把 zip 发给 Muse 让它装）
@@ -52,7 +52,8 @@ python3 scripts/review.py --report examples/示例说明.docx --drawings example
 **没有计算书/地质/水文？** 照常审，缺的资料会在意见里列为「需补」，不会瞎猜。
 **跑命令报缺依赖？** 回到第 2 步装依赖；报错信息里也会给出可复制的安装命令。
 **结论能直接用吗？** 这是校审助手不是校审人——意见要经工程师复核签字才有效，报告里留了复核人栏。
-**规范版本准吗？** 逐项联网核现行版本并注出处；核不到的会明说「未核实」，不会编。
+**规范版本准吗？** 先查内置规范库（常用路桥规范现行版本，注核查日期和来源），库里没有的再联网核；核不到的会明说「未核实」，不会编。
+**图纸是扫描件？** 能审：无文字层的页会自动尝试 OCR（需另装 tesseract，`python3 scripts/ocr.py --check` 有安装指引），没装也不卡流程，简报会标明哪些页要目视。
 **原始文件会被改吗？** 不会，标注和批注都是副本。
 
 ## 给智能体看的
