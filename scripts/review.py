@@ -96,21 +96,26 @@ def main():
             brief += f"- {k}: {' / '.join(vs)}\n"
     else:
         brief += "- 未抽到多值参数（CAD 图面文字多为图形，仍须看渲染图目视核对）\n"
+    scan = next((m.get("scan_pages") or [] for m in manifest if m["kind"] == "pdf"), [])
+    ocrp = next((m.get("ocr_pages") or [] for m in manifest if m["kind"] == "pdf"), [])
+    if scan:
+        brief += f"\n## 扫描页提示\n- 无文字层页: {scan}；其中 OCR 识别页: {ocrp or '无'}（OCR 数字易错，结论须回渲染图目视复核；未 OCR 页只能目视）\n"
     brief += f"""
-## 引用规范（共 {len(stds)} 项，逐项联网核现行版本）
+## 引用规范（共 {len(stds)} 项，本地库已判定/需联网核实见下）
 """
     for s in stds:
-        brief += f"- {s['code']} {s.get('name_in_file','')}（出现 {s['mentions']} 次）\n"
+        brief += f"- {s['code']} {s.get('name_in_file','')}（出现 {s['mentions']} 次）→ {s.get('status','需联网核实')} {s.get('current','')}\n"
     brief += """
 ## 请智能体继续做（读 skill 根目录 SKILL.md，按 references/checklist.md 逐项查）
 1. 盘点：工程名/阶段/设计单位/日期，说明与图纸不一致本身就是重大问题。
 2. 三方对照：上面多值线索逐条回原页（渲染图）核对定性；再查完整性、防洪/通航/抗震/参数表、套图残留。
 3. 工程量量级：把工程量表关键量填入 templates/quantities.example.json 格式，跑 scripts/quantity_check.py。
-4. 规范核查：上面清单逐项联网查现行版本（全国标准信息公共服务平台/部委公告），废止/写错标出，核不到明说「未核实」，不编条文。
+4. 规范核查：本地库已判定项抽查来源；「需联网核实/版本不符」逐项联网查（全国标准信息公共服务平台/部委公告），废止/写错标出，核不到明说「未核实」，不编条文。
 5. 写意见：按 templates/issue-template.md，重大 M-/一般 G-/建议 S- 编号，每条带页码/图号证据、一句问设计方的话。
 6. 组四件套（规格见 references/output-spec.md）：条目写成 issues.json（templates/issues.example.json），
    跑 scripts/assemble.py --issues issues.json --out <输出目录> 自动生成配图版 Word + 先看清单；
-   图纸标注版 PDF（scripts/pdf_annotate.py）、报告批注版 Word（scripts/word_comment.py，不改设计数字）。
+   图纸标注版 PDF（scripts/pdf_annotate.py）、报告批注版 Word（scripts/word_comment.py，不改设计数字；
+   无歧义错别字可用 scripts/word_revise.py 修订模式改，设计数字绝不修订）。
    配图用 scripts/crop_annotate.py 红框标注，路径填进条目 image。
 7. 交付前自检：红框位置放大看过、编号四件套一致、推测项已标注、报告留「复核人/日期」栏。
 
