@@ -540,7 +540,53 @@
       "replaced_by": "",
       "source": "https://www.yuanlin8.com/guifan/jiegou/20d91956.html",
       "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JTG/T 3365-07-2026",
+      "current_year": 2026,
+      "name": "公路波纹钢涵洞设计与施工技术规范",
+      "replaced_by": "",
+      "source": "http://jtyst.zj.gov.cn/col/col1229346137/art/2026/art_0e89f6b467254101a717df6246b772b1.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JT/T 1432.5-2026",
+      "current_year": 2026,
+      "name": "公路工程土工合成材料 第5部分：防水材料",
+      "replaced_by": "",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2026/12/15/art_86486_11874891.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JT/T 664-2006",
+      "current_year": null,
+      "name": "公路工程土工合成材料 防水材料",
+      "replaced_by": "JT/T 1432.5-2026",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2026/12/15/art_86486_11874891.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JT/T 1124.1-2017",
+      "current_year": null,
+      "name": "公路工程土工合成材料 防水材料 第1部分：塑料止水带",
+      "replaced_by": "JT/T 1432.5-2026",
+      "source": "http://jtyst.jiangsu.gov.cn/art/2026/12/15/art_86486_11874891.html",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JTG/T 5231-2026",
+      "current_year": 2026,
+      "name": "公路桥梁耐久性检测评定规程",
+      "replaced_by": "",
+      "source": "https://www.drksir.com/hangyedongtai/jtg5231-bridge-durability-inclination-monitoring.html",
+      "status": "现行",
+      "note": "二手源标记：官方原文未检索到，据二手转述称部公告2026年第78号、2026-12-01施行；引用前须核官方原文"
     }
   ],
-  "version": "2026-12-23"
+  "version": "2026-12-26"
 }
