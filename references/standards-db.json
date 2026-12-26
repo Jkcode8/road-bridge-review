@@ -586,6 +586,381 @@
       "source": "https://www.drksir.com/hangyedongtai/jtg5231-bridge-durability-inclination-monitoring.html",
       "status": "现行",
       "note": "二手源标记：官方原文未检索到，据二手转述称部公告2026年第78号、2026-12-01施行；引用前须核官方原文"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "CJJ 169-2012",
+      "current_year": 2012,
+      "name": "城镇道路路面设计规范",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/guihua/f87aa2a6.html",
+      "status": "现行",
+      "note": "原强条6.2.5已被GB 55011-2021废止接管"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50688-2011",
+      "current_year": 2011,
+      "name": "城市道路交通设施设计规范（2019年版）",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26854.html",
+      "status": "现行",
+      "note": "引用须标注（2019年版），局部修订2019-09-01实施；部分原强条被GB 55011-2021接管"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JTG C20-2011",
+      "current_year": 2011,
+      "name": "公路工程地质勘察规范",
+      "replaced_by": "",
+      "source": "https://www.bzmfxz.com/biaozhun/Soft/JTJTBZ/388902.html",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JTG/T 3311-2021",
+      "current_year": 2021,
+      "name": "小交通量农村公路工程设计规范",
+      "replaced_by": "",
+      "source": "https://www.gov.cn/zhengce/zhengceku/2021-10/29/content_5647575.htm",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JTG 2111-2019",
+      "current_year": 2019,
+      "name": "小交通量农村公路工程技术标准",
+      "replaced_by": "",
+      "source": "https://jtj.yzcity.gov.cn/jtj/0305/201904/cb6f43ec7e6a4173ba1c691d32af749b.shtml",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 51038-2015",
+      "current_year": 2015,
+      "name": "城市道路交通标志和标线设置规范",
+      "replaced_by": "",
+      "source": "https://www.baijianwang.com.cn/GB/223180.html",
+      "status": "现行",
+      "note": "原强条3.1.1/4.1.6/12.9.6被GB 55011-2021接管"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50763-2012",
+      "current_year": 2012,
+      "name": "无障碍设计规范",
+      "replaced_by": "",
+      "source": "https://www.gov.cn/zhengce/zhengceku/2022-03/30/content_5682480.htm",
+      "status": "现行",
+      "note": "整本现行；原5条强条被GB 55019-2021接管"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "CJJ 45-2015",
+      "current_year": 2015,
+      "name": "城市道路照明设计标准",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/dianqi/0fc658c9.html",
+      "status": "现行",
+      "note": "原强条7.1.2被GB 55011-2021接管；修订版发布无法核实"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "CJJ 89-2012",
+      "current_year": 2012,
+      "name": "城市道路照明工程施工及验收规程",
+      "replaced_by": "",
+      "source": "https://www.baijianwang.com.cn/YB/175604.html",
+      "status": "现行",
+      "note": "原12条强条被GB 55011-2021接管"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 5768.1-2025",
+      "current_year": 2025,
+      "name": "道路交通标志和标线 第1部分：总则",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=33BE015BACE489EBE06397BE0A0A2966",
+      "status": "现行",
+      "note": "2025-11-01实施，代替GB 5768.1-2009"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 5768.2-2022",
+      "current_year": 2022,
+      "name": "道路交通标志和标线 第2部分：道路交通标志",
+      "replaced_by": "",
+      "source": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p90=circulation_date&p.p91=desc&p.p2=GB5768",
+      "status": "现行",
+      "note": "2022-10-01实施；第2部分无2025版"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 5768.3-2025",
+      "current_year": 2025,
+      "name": "道路交通标志和标线 第3部分：道路交通标线",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn//gb/search/gbDetailed?id=40C4523A3FB81115E06397BE0A0AE2D3",
+      "status": "现行",
+      "note": "2026-05-01实施，代替GB 5768.3-2009"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 5768.9-2025",
+      "current_year": 2025,
+      "name": "道路交通标志和标线 第9部分：交通事故管理区",
+      "replaced_by": "",
+      "source": "https://www.samr.gov.cn/xw/sj/art/2025/art_4d9cbb4359e547d59122b95352d5fd47.html",
+      "status": "现行",
+      "note": "新增部分，2026-01-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 5768.1-2009",
+      "current_year": null,
+      "name": "道路交通标志和标线 第1部分：总则",
+      "replaced_by": "GB 5768.1-2025",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=33BE015BACE489EBE06397BE0A0A2966",
+      "status": "被代替"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 5768.3-2009",
+      "current_year": null,
+      "name": "道路交通标志和标线 第3部分：道路交通标线",
+      "replaced_by": "GB 5768.3-2025",
+      "source": "https://std.samr.gov.cn//gb/search/gbDetailed?id=40C4523A3FB81115E06397BE0A0AE2D3",
+      "status": "被代替",
+      "note": "2026-05-01起代替，此前仍现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 23827-2021",
+      "current_year": 2021,
+      "name": "道路交通标志板及支撑件",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn//gb/search/gbDetailed?id=CE1E6A1DD45258F6E05397BE0A0A68DF",
+      "status": "现行",
+      "note": "2022-05-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 23827-2009",
+      "current_year": null,
+      "name": "道路交通标志板及支撑件",
+      "replaced_by": "GB/T 23827-2021",
+      "source": "https://std.samr.gov.cn//gb/search/gbDetailed?id=CE1E6A1DD45258F6E05397BE0A0A68DF",
+      "status": "被代替",
+      "note": "2022-05-01废止"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JT/T 280-2022",
+      "current_year": 2022,
+      "name": "路面标线涂料",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/hb/search/stdHBDetailedCNF?id=E3D422193A616ACDE05397BE0A0A1120",
+      "status": "现行",
+      "note": "2022-12-09实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 14887-2011",
+      "current_year": 2011,
+      "name": "道路交通信号灯",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7DD59D3A7E05397BE0A0AB82A",
+      "status": "现行",
+      "note": "复审结论修订，新版未发布"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 25280-2016",
+      "current_year": 2016,
+      "name": "道路交通信号控制机",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D81185D3A7E05397BE0A0AB82A",
+      "status": "现行",
+      "note": "复审结论修订，新版未发布"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 18833-2012",
+      "current_year": 2012,
+      "name": "道路交通反光膜",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7E81BD3A7E05397BE0A0AB82A",
+      "status": "现行",
+      "note": "已有修订计划，新版未发布"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GA/T 484-2018",
+      "current_year": 2018,
+      "name": "LED道路交通诱导可变信息标志",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/hb/search/stdHBDetailed?id=8B1827F258DBBB19E05397BE0A0AB44A",
+      "status": "现行"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 6892-2023",
+      "current_year": 2023,
+      "name": "一般工业用铝及铝合金挤压型材",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=053404E3EE848F91E06397BE0A0A9209",
+      "status": "现行",
+      "note": "2024-04-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 6892-2015",
+      "current_year": null,
+      "name": "一般工业用铝及铝合金挤压型材",
+      "replaced_by": "GB/T 6892-2023",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=053404E3EE848F91E06397BE0A0A9209",
+      "status": "被代替",
+      "note": "2024-04-01废止"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "JTG/T 3360-02-2020",
+      "current_year": 2020,
+      "name": "公路桥梁抗撞设计规范",
+      "replaced_by": "",
+      "source": "https://www.gov.cn/zhengce/2020-04/28/content_5507022.htm",
+      "status": "现行",
+      "note": "2020-08-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 1938-2009",
+      "current_year": null,
+      "name": "木材顺纹抗拉强度试验方法",
+      "replaced_by": "GB/T 1927.14-2022",
+      "source": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=C5D4004AB0FCA784C99CAAD71455B29E",
+      "status": "被代替",
+      "note": "与交通标志连接件无关，疑误写"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 3098.1-2010",
+      "current_year": 2010,
+      "name": "紧固件机械性能 螺栓、螺钉和螺柱",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7DA48D3A7E05397BE0A0AB82A",
+      "status": "现行",
+      "note": "3098为系列标准，须引分部分"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 3098.2-2025",
+      "current_year": 2025,
+      "name": "紧固件机械性能 第2部分：螺母",
+      "replaced_by": "",
+      "source": "https://openstd.samr.gov.cn/bzgk/std/std_list?p.p1=0&p.p2=%E7%B4%A7%E5%9B%BA%E4%BB%B6%E6%9C%BA%E6%A2%B0%E6%80%A7%E8%83%BD&p.p90=circulation_date&p.p91=desc",
+      "status": "现行",
+      "note": "2026-02-01实施，代替2015版"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50217-2018",
+      "current_year": 2018,
+      "name": "电力工程电缆设计标准",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26931.html",
+      "status": "现行",
+      "note": "正式名称为“标准”非“规范”；2018-09-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50052-2009",
+      "current_year": 2009,
+      "name": "供配电系统设计规范",
+      "replaced_by": "",
+      "source": "https://chinastandards.org/standards/gb-50052-2009",
+      "status": "现行",
+      "note": "2010-07-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50169-2016",
+      "current_year": 2016,
+      "name": "电气装置安装工程 接地装置施工及验收规范",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26931.html",
+      "status": "现行",
+      "note": "2017-04-01实施；网传2025版无官方公告，不采信"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50054-2011",
+      "current_year": 2011,
+      "name": "低压配电设计规范",
+      "replaced_by": "",
+      "source": "https://www.yuanlin8.com/guifan/dianqi/f470a788.html",
+      "status": "现行",
+      "note": "2012-06-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 50057-2010",
+      "current_year": 2010,
+      "name": "建筑物防雷设计规范",
+      "replaced_by": "",
+      "source": "https://www.cidrg.com/doc/codelist/26826.html",
+      "status": "现行",
+      "note": "2011-10-01实施；未查到局部修订官方公告"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 7000.203-2013",
+      "current_year": 2013,
+      "name": "灯具 第2-3部分：特殊要求 道路与街路照明灯具",
+      "replaced_by": "",
+      "source": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=218BE567857ACF25E8C76F5052AC0296&refer=outter",
+      "status": "现行",
+      "note": "2015-07-01实施"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 7000.5-2005",
+      "current_year": null,
+      "name": "道路与街路照明灯具安全要求",
+      "replaced_by": "GB 7000.203-2013",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D762F1D3A7E05397BE0A0AB82A",
+      "status": "被代替",
+      "note": "2015-07-01废止"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB/T 24907-2010",
+      "current_year": 2010,
+      "name": "道路照明用LED灯 性能要求",
+      "replaced_by": "",
+      "source": "https://std.samr.gov.cn/gb/search/gbDetailed?id=71F772D7D701D3A7E05397BE0A0AB82A",
+      "status": "现行",
+      "note": "2025-03-27复审继续有效"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 55011-2021",
+      "current_year": 2021,
+      "name": "城市道路交通工程项目规范",
+      "replaced_by": "",
+      "source": "https://www.baijianwang.com.cn/GB/233375.html",
+      "status": "现行",
+      "note": "2022-01-01实施，接管多本市政标准原强条"
+    },
+    {
+      "checked_date": "2026-12-26",
+      "code": "GB 55019-2021",
+      "current_year": 2021,
+      "name": "建筑与市政工程无障碍通用规范",
+      "replaced_by": "",
+      "source": "https://www.gov.cn/zhengce/zhengceku/2022-03/30/content_5682480.htm",
+      "status": "现行",
+      "note": "2022-04-01实施，接管GB 50763原强条"
     }
   ],
   "version": "2026-12-26"
